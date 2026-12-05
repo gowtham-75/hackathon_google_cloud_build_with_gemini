@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Sandesh Saathi"
+description = "An interactive, high-fidelity prototype of Sandesh Saathi, a voice-first AI message assistant that floats over messaging apps like Google Messages. Users tap the floating button, pick a message, hear it explained in their own language (Tamil, Hindi, English, Hinglish, Tanglish), and take actions like setting reminders or drafting replies. Built as a frontend-only demo for hackathon judges."
+version = "1.0.0"
+id = "artifacts/sandesh-saathi"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19508
+
+[services.development]
+run = "pnpm --filter @workspace/sandesh-saathi run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sandesh-saathi", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/sandesh-saathi/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19508"
+BASE_PATH = "/"
